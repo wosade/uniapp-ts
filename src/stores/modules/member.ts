@@ -27,6 +27,12 @@ export const useMemberStore = defineStore(
   },
   // TODO: 持久化
   {
-    persist: true,
+    persist: {
+      storage: {
+        // uni-app 必须用 uni 自己的存储
+        getItem: uni.getStorageSync,
+        setItem: uni.setStorageSync,
+      },
+    },
   },
 )

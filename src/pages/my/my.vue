@@ -1,7 +1,15 @@
 <script setup lang="ts">
 import { useMemberStore } from '@/stores'
+import { http } from '@/utils/http'
 
 const memberStore = useMemberStore()
+const sendmesg = async () => {
+  const res = await http<number[]>({
+    method: 'GET',
+    url: '',
+    header: {},
+  })
+}
 </script>
 
 <template>
@@ -20,6 +28,7 @@ const memberStore = useMemberStore()
       保存用户信息
     </button>
     <button @tap="memberStore.clearProfile()" size="mini" plain type="warn">清理用户信息</button>
+    <button @tap="sendmesg" type="default">123456</button>
   </view>
 </template>
 
