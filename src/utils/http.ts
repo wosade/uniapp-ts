@@ -14,7 +14,7 @@ const httpInterceptor = {
       options.url = baseURL + options.url
     }
     // 2. 请求超时
-    options.timeout = 10000
+    options.timeout = 100000
     // 3. 添加小程序端请求头标识
     options.header = {
       'source-client': 'miniapp',
@@ -43,6 +43,7 @@ export const http = <T>(Option: UniApp.RequestOptions) => {
       ...Option,
       success(res) {
         if (res.statusCode >= 200 && res.statusCode < 300) {
+          console.log('状态码通过')
           resovle(res.data as data<T>)
         } else if (res.statusCode === 401) {
           const memberStore = useMemberStore()
